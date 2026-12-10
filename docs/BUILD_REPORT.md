@@ -15,7 +15,7 @@ The game is built as a plain HTML5 canvas app, with the defaults from `GAME_MECH
 
 ## Defaults I chose
 
-- "Random angle" is a random 90° orientation at spawn, plus a small chance to turn while falling if the piece fits.
+- "Random angle" means each piece is created in a random 90° rotation and keeps it while falling. Nothing rotates in mid-air.
 - Several pieces fall at once: 2 on level 1, one more every 3 levels, capped at 6.
 - The sprite jumps exactly 1 cell, so it can climb a 1-cell step but not a 2-cell wall.
 - A piece moving into the sprite's cell ends the game. So does the stack overflowing the top.
@@ -46,3 +46,9 @@ With fully random pieces, completing rows is almost impossible. About 40% of spa
 - **No real-phone test.** Mobile was checked with Chromium's device emulation only, not on a physical device.
 - **Balance is untested by a human.** Speeds, spawn rates and cooldown are reasonable guesses, and they're all in `js/config.js` to adjust.
 - **No sound.**
+
+## Revision 2
+
+- **Rotation:** removed the mid-air turning. Pieces are created in a random rotation and keep it.
+- **Faster pieces:** `pieces.baseStepMs` went from 650 to 380 ms per cell, and `pieces.minStepMs` from 140 to 80 ms.
+- **Highlights removed:** I took out the faint landing outlines drawn on the ground under each falling piece, along with their `showLandingGhost` setting. If you meant the lighter strip on the top edge of every settled block, that is still there. Say so and I'll flatten the blocks.

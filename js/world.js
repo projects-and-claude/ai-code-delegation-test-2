@@ -163,8 +163,6 @@ export class World {
     p.timer += dt;
 
     while (p.timer >= p.stepMs) {
-      if (this.rng.chance(this.cfg.pieces.tumbleChancePerStep)) this.tryTumble(p);
-
       const next = p.cells(0, 1);
       if (this.gridBlocked(next)) { this.lockPiece(p); return; }
 
@@ -185,14 +183,6 @@ export class World {
       p.timer -= p.stepMs;
     }
     p.hold = this.gridBlocked(p.cells(0, 1));
-  }
-
-  tryTumble(p) {
-    const cells = p.cells(0, 0, p.nextShape());
-    const fits = cells.every(([x, y]) => x >= 0 && x < this.grid.cols && !this.grid.isSolid(x, y));
-    if (fits && !this.blockedByOtherPiece(p, cells) && !this.hitsSprite(cells)) {
-      p.applyRotation();
-    }
   }
 
   lockPiece(p) {

@@ -30,14 +30,6 @@ export class Piece {
     return this.shape.some(([cx, cy]) => this.x + cx === x && this.y + cy === y);
   }
 
-  /** The shape this piece would have after turning 90°. */
-  nextShape() { return rotate(SHAPES[this.type], this.rotation + 1); }
-
-  applyRotation() {
-    this.rotation = (this.rotation + 1) % 4;
-    this.shape = rotate(SHAPES[this.type], this.rotation);
-  }
-
   /** 0..1 fraction of the way to the next cell, for smooth drawing. */
   get progress() {
     return this.hold ? 0 : Math.min(1, this.timer / this.stepMs);

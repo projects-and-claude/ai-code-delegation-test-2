@@ -43,7 +43,6 @@ export class Renderer {
 
     this.drawGridLines();
     this.drawSettled();
-    if (cfg.render.showLandingGhost) this.drawGhosts();
     this.drawPieces();
     if (cfg.render.showRangeIndicator && world.sprite.alive && world.status === 'playing') this.drawRange();
     this.drawProjectiles();
@@ -85,19 +84,6 @@ export class Renderer {
         const t = grid.cells[y][x];
         if (t) this.drawBlock(x, y, this.colors.pieces[t]);
       }
-    }
-  }
-
-  drawGhosts() {
-    const { ctx, cell: c, world } = this;
-    ctx.lineWidth = 2;
-    for (const p of world.pieces) {
-      const d = world.grid.dropDistance(p.cells());
-      if (d < 2) continue;
-      ctx.strokeStyle = this.colors.pieces[p.type];
-      ctx.globalAlpha = 0.3;
-      for (const [x, y] of p.cells(0, d)) ctx.strokeRect(x * c + 2, y * c + 2, c - 4, c - 4);
-      ctx.globalAlpha = 1;
     }
   }
 
