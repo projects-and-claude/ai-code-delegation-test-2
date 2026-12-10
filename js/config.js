@@ -32,9 +32,10 @@ const DEFAULTS = {
   // ---- Falling pieces -----------------------------------------------------
   pieces: {
     enabled: ['I', 'O', 'T', 'S', 'Z', 'J', 'L'],
-    randomOrientation: true,   // each piece is created in a random 90° rotation and keeps it
-    baseStepMs: 380,           // time per cell fallen at level 1
-    minStepMs: 80,             // fastest possible fall step
+    randomOrientation: true,   // spawn at a random 90° rotation
+    tumbleChancePerStep: 0.06, // chance a piece turns 90° (if it fits) on each fall step
+    baseStepMs: 650,           // time per cell fallen at level 1
+    minStepMs: 140,            // fastest possible fall step
     stepMultiplierPerLevel: 0.9,
     stepJitter: 0.15,          // each piece's speed varies by ±this fraction
   },
@@ -64,6 +65,7 @@ const DEFAULTS = {
 
   // ---- Presentation -------------------------------------------------------
   render: {
+    showLandingGhost: true,
     showRangeIndicator: true,
     maxDevicePixelRatio: 3,
     colors: {
