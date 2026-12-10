@@ -1,0 +1,170 @@
+:root {
+  --bg: #10131c;
+  --panel: #1a1f2e;
+  --text: #e8eaf0;
+  --muted: #8a92a8;
+  --accent: #fff59d;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+}
+
+#app {
+  height: 100vh;
+  height: 100dvh;
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top);
+}
+
+/* ---- HUD ---- */
+#hud {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+}
+.stat {
+  flex: 1;
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 4px 8px;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.stat span { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.stat b { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+
+#pause-button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+/* ---- Stage ---- */
+#stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#game {
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px #262c40, 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 12, 18, 0.72);
+  padding: 16px;
+}
+#overlay[hidden] { display: none; }
+
+.card {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 22px 24px;
+  max-width: 380px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+}
+.card h1 { margin: 0 0 10px; font-size: 1.6rem; color: var(--accent); }
+.card p { margin: 0 0 10px; line-height: 1.45; font-size: 0.95rem; }
+.card .stats { color: var(--muted); }
+.card .stats b { color: var(--text); }
+.card .record { color: var(--accent); font-weight: 700; }
+kbd {
+  background: #2a3148;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.85em;
+}
+
+#overlay-button {
+  margin-top: 6px;
+  padding: 12px 34px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #10131c;
+  cursor: pointer;
+}
+#overlay-button:active { transform: scale(0.97); }
+
+/* ---- Touch controls (shown on touch devices) ---- */
+#touch-controls {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px calc(12px + env(safe-area-inset-bottom));
+}
+.pad { display: flex; gap: 14px; }
+#touch-controls button {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 2px solid #343c56;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 1.7rem;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+#touch-controls button.active { background: #2f3858; border-color: var(--accent); transform: scale(0.94); }
+#touch-controls .fire { color: var(--accent); }
+
+.touch-only { display: none; }
+
+@media (pointer: coarse) {
+  #touch-controls { display: flex; }
+  .desktop-only { display: none; }
+  .touch-only { display: block; }
+}
+
+/* Short landscape phones: a pad on each side of the board. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
+  #app {
+    max-width: none;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: auto 1fr;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  #hud { grid-column: 1 / -1; padding: 4px 10px; }
+  #stage { grid-column: 2; grid-row: 2; }
+  #touch-controls { display: contents; }
+  .pad { flex-direction: column; justify-content: center; padding: 0 10px; grid-row: 2; }
+  .pad:first-child { grid-column: 1; flex-direction: row; align-items: center; }
+  .pad:last-child { grid-column: 3; flex-direction: column-reverse; }
+  #touch-controls button { width: 64px; height: 64px; font-size: 1.4rem; }
+}

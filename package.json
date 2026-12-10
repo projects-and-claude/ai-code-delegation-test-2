@@ -1,0 +1,11 @@
+{
+  "name": "tetris-sprite",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chaotic Tetris with a jumping, shooting sprite — HTML5 canvas, no dependencies.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "python3 -m http.server 8080"
+  }
+}
